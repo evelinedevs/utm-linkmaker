@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM-linkmaker met QR-code</title>
+<meta name="description" content="Zet een bron en campagne achter je link en lees in je statistieken via welke link bezoekers kwamen. Met QR-code. Gratis, zonder cookies.">
+<meta name="theme-color" content="#eaeae6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/poppins/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/stijl.css">
+<script type="module" src="assets/js/utm.js"></script>
+</head>
+<body>
+<main class="pagina">
+	<div class="intro">
+		<h1>UTM-linkmaker</h1>
+		<p>Deel je dezelfde pagina op Facebook, in je nieuwsbrief en op een flyer? Geef elke link een eigen label. In de statistieken van je site zie je dan via welke link iemand kwam.</p>
+	</div>
+		<div class="venster">
+			<div class="tabbalk" aria-hidden="true"><div class="tab"><img src="icon.svg" alt="">UTM-linkmaker</div></div>
+			<div class="venster-inhoud">
+				<form id="utm" class="rij" novalidate>
+					<div class="veld">
+						<label for="adres">Link naar je pagina</label>
+						<input type="url" id="adres" name="adres" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://jouwsite.be/pagina">
+					</div>
+					<div class="veld">
+						<p class="label" id="snel">Snel invullen</p>
+						<div class="keuzes" role="group" aria-labelledby="snel">
+							<button type="button" class="keuze" data-bron="facebook" data-medium="social" aria-pressed="false">Facebook</button>
+							<button type="button" class="keuze" data-bron="instagram" data-medium="social" aria-pressed="false">Instagram</button>
+							<button type="button" class="keuze" data-bron="linkedin" data-medium="social" aria-pressed="false">LinkedIn</button>
+							<button type="button" class="keuze" data-bron="nieuwsbrief" data-medium="email" aria-pressed="false">Nieuwsbrief</button>
+							<button type="button" class="keuze" data-bron="flyer" data-medium="print" aria-pressed="false">Flyer of affiche</button>
+							<button type="button" class="keuze" data-bron="google" data-medium="bedrijfsprofiel" aria-pressed="false">Google-bedrijfsprofiel</button>
+						</div>
+					</div>
+					<div class="rij rij-2">
+						<div class="veld">
+							<label for="utm_source">Bron</label>
+							<input type="text" id="utm_source" name="utm_source" spellcheck="false" aria-describedby="bron-hulp">
+							<small id="bron-hulp">Waar zet je de link? Bv. facebook of nieuwsbrief.</small>
+						</div>
+						<div class="veld">
+							<label for="utm_medium">Medium</label>
+							<input type="text" id="utm_medium" name="utm_medium" spellcheck="false" aria-describedby="medium-hulp">
+							<small id="medium-hulp">Wat voor kanaal is dat? Bv. social, email of print.</small>
+						</div>
+					</div>
+					<div class="veld">
+						<label for="utm_campaign">Campagne</label>
+						<input type="text" id="utm_campaign" name="utm_campaign" spellcheck="false" aria-describedby="campagne-hulp">
+						<small id="campagne-hulp">Voor welke actie is het? Bv. kerst-2026 of opendeurdag.</small>
+					</div>
+					<details class="meer">
+						<summary>Inhoud en zoekwoord (niet verplicht)</summary>
+						<div class="rij rij-2">
+							<div class="veld">
+								<label for="utm_content">Inhoud</label>
+								<input type="text" id="utm_content" name="utm_content" spellcheck="false" aria-describedby="inhoud-hulp">
+								<small id="inhoud-hulp">Staan er twee links in hetzelfde bericht? Geef ze elk een naam, bv. knop-boven.</small>
+							</div>
+							<div class="veld">
+								<label for="utm_term">Zoekwoord</label>
+								<input type="text" id="utm_term" name="utm_term" spellcheck="false" aria-describedby="term-hulp">
+								<small id="term-hulp">Vooral voor betaalde advertenties: het woord waarop je adverteert.</small>
+							</div>
+						</div>
+					</details>
+				</form>
+				<div class="uitkomst utm-uitkomst" id="utm-uitkomst" hidden>
+					<div class="utm-tekst">
+						<p class="label">Je link</p>
+						<p class="uitkomst-tekst" id="utm-link"></p>
+						<p class="melding" id="utm-melding" aria-live="polite"></p>
+						<div class="knoppen">
+							<button type="button" class="knop" id="utm-kopieer">Kopieer de link</button>
+						</div>
+					</div>
+					<div class="utm-qr">
+						<div class="qr" id="utm-qr"></div>
+						<p class="label">Download de QR-code</p>
+						<div class="knoppen">
+							<button type="button" class="knop knop-licht" id="utm-png" aria-label="Download de QR-code als PNG">PNG</button>
+							<button type="button" class="knop knop-licht" id="utm-svg" aria-label="Download de QR-code als SVG">SVG</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+</main>
+<footer class="voet">
+	<div class="pagina">
+		<p><a class="logo" href="https://webdivision.be/" target="_blank" rel="noopener"><img src="assets/logo.svg" alt="WebDivision" width="32" height="15"></a><span>De code staat op <a href="https://github.com/evelinedevs/utm-linkmaker" target="_blank" rel="noopener">GitHub</a>.</span></p>
+	</div>
+</footer>
+</body>
+</html>
